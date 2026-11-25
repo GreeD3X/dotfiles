@@ -1,5 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 25000
+    },
+  },
+  "permissions": [
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git commit *", "effect": "deny" },
+  ],
   "providers": {
     "llama-cpp": {
       "name": "llama.cpp (self-hosted)",
@@ -30,11 +41,31 @@
 	"ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S": {
 	  "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF:IQ3_S",
           "limit": {
-            "context": 111072,
+            "context": 131072,
             "output": 100000,
           },
 	}
       }
+    },
+    "strata": {
+      "name": "strata(self-hosted)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://10.8.0.4:9931/v1",
+      },
+      "env": ["STRATA_API_KEY"],
+      "options": {
+        "reasoningEffort": "xhigh",
+      },
+      "models": {
+        "qwen3.8-flash-next-coder-iq1_m": {
+          "name": "qwen3.8-flash-next-coder-iq1_m",
+	  "limit": {
+            "context": 131072,
+            "output": 131072,
+          },
+        },
+      },
     }
   }
 }
