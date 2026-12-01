@@ -65,6 +65,13 @@
             "output": 131072,
           },
         },
+        "qwen3.8-flash-next-iq3_s": {
+          "name": "qwen3.8-flash-next-iq3_s",
+	  "limit": {
+            "context": 131072,
+            "output": 131072,
+          },
+        },
       },
     }
   }
