@@ -1,0 +1,19 @@
+# Machine-wide cmake-format default, symlinked as ~/.cmake-format.yaml from
+# ~/dotfiles (see the dotfiles README). It is read only when the formatted listfile
+# has no config of its own: cmake-format searches the input path's parents "up to the
+# root of the filesystem" and takes the first match of
+# '\.?cmake-format(\.yaml|\.json|\.py)'. It does not stop at a git root, so this file
+# is reached for anything under the home directory, while a project's own config is
+# always found first because it sits closer to the file. Kept as a separate copy on
+# purpose: repository policy changes do not leak into scratch workspaces.
+#
+# Editors usually feed cmake-format on stdin ('-'), which makes the search start from
+# the formatter's working directory rather than the file's directory, so run it from
+# the project root (or pass -c CONFIG).
+#
+# Only tab_size is pinned, mirroring the repository config: everything else stays at
+# cmake-format's defaults, notably format.line_width = 70 for argument wrapping. Its
+# config parser ignores unknown keys silently, so typos here are invisible - check
+# with 'cmake-format --dump-config' plus a --check dry run.
+format:
+  tab_size: 4

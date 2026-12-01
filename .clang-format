@@ -1,0 +1,52 @@
+# Machine-wide clang-format default. Lives in ~/dotfiles and is symlinked as
+# ~/.clang-format (see the dotfiles README). It only applies to a file that has no
+# project config of its own: clang-format and clangd walk up the directory tree from
+# the formatted file first, so any repository's .clang-format is closer and wins
+# (verified with --dump-config: repo files report their own settings).
+#
+# This is a separate copy on purpose - editing the INS repository policy does not
+# change scratch code, and vice versa. Keep the key set inside what clangd /
+# cpptools support: a formatter build that does not recognize a key discards the
+# whole file. Verified against clang-format and clangd 23.1.0 (cpptools' bundled
+# clang-format and the Mason clangd are both 23.1.0).
+BasedOnStyle: LLVM
+IndentWidth: 4
+AccessModifierOffset: -4
+
+# Statement braces attach, function definitions open their body on the next line,
+# else/catch start their own line. AfterEnum must stay true: it is what keeps
+# enumerator lists as a clean block instead of a mid-line split.
+BreakBeforeBraces: Custom
+BraceWrapping:
+    AfterFunction: true
+    AfterClass: false
+    AfterStruct: false
+    AfterUnion: false
+    AfterEnum: true
+    AfterNamespace: true
+    AfterExternBlock: false
+    AfterControlStatement: Never
+    AfterCaseLabel: false
+    BeforeElse: true
+    BeforeCatch: true
+    BeforeLambdaBody: false
+    IndentBraces: false
+    SplitEmptyFunction: false
+    SplitEmptyRecord: false
+    SplitEmptyNamespace: false
+
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLoopsOnASingleLine: true
+AllowShortLambdasOnASingleLine: All
+AllowShortFunctionsOnASingleLine: Inline
+
+# Include blocks are left as written.
+SortIncludes: false
+
+# Scratch code may wrap long lines, unlike the INS repository, which needs
+# ColumnLimit 0 because its headers contain declarations far past any limit.
+# Set this to 0 to make this file behave exactly like the repository one.
+ColumnLimit: 120
+
+KeepEmptyLines:
+    AtEndOfFile: true
